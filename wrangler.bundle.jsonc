@@ -1,0 +1,7 @@
+{
+  // Self-contained deploy: dist/ is inlined into the Worker script by scripts/bundle-worker.mjs.
+  "name": "legard-mcdaniel",
+  "main": ".bundle/worker.js",
+  "compatibility_date": "2026-10-01",
+  "workers_dev": true
+}

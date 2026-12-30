@@ -79,9 +79,10 @@ const Phone = 'M5 3h4l2 5-2.5 1.5a11 11 0 0 0 6 6L16 13l5 2v4a2 2 0 0 1-2 2A16 1
           </p>
         </div>
 
-        <div class="hero__art rise" style="--d:2">
-          <PanelDrawing />
-        </div>
+        <figure class="hero__art hero__photo rise" style="--d:2">
+          <img src="/images/site/panel-service.webp" alt="Electrician in a blue hard hat inspecting an electrical control panel" width="1200" height="1595" fetchpriority="high" />
+          <figcaption><span class="label">Field work</span><span>Panel service and troubleshooting</span></figcaption>
+        </figure>
       </div>
 
       <!-- Rating plate -->
@@ -97,6 +98,16 @@ const Phone = 'M5 3h4l2 5-2.5 1.5a11 11 0 0 0 6 6L16 13l5 2v4a2 2 0 0 1-2 2A16 1
       </div>
     </section>
 
+
+    <!-- FIELD PHOTOS -->
+    <section class="field" aria-label="Electrical work">
+      <div class="wrap field__grid">
+        <figure><img src="/images/site/commercial-panel.webp" alt="Electrician in safety gear working on a commercial control panel" width="900" height="1200" loading="lazy" /><figcaption>Commercial panels</figcaption></figure>
+        <figure><img src="/images/site/control-panel.webp" alt="Technician working inside an electrical control panel" width="1200" height="800" loading="lazy" /><figcaption>Controls and equipment</figcaption></figure>
+        <figure><img src="/images/site/power-lines.webp" alt="Electrician in a lift repairing overhead power lines" width="1200" height="800" loading="lazy" /><figcaption>Service and repairs</figcaption></figure>
+      </div>
+    </section>
+
     <!-- SERVICES: PANEL SCHEDULE -->
     <section class="services" id="services" aria-labelledby="services-h">
       <div class="wrap services__grid">
@@ -108,6 +119,7 @@ const Phone = 'M5 3h4l2 5-2.5 1.5a11 11 0 0 0 6 6L16 13l5 2v4a2 2 0 0 1-2 2A16 1
             repair it, or bring it up to code.
           </p>
           <a class="btn" href={b.phoneHref}>Call about your project</a>
+          <div class="services__drawing" aria-hidden="true"><PanelDrawing /></div>
         </div>
 
         <div class="panel">
@@ -1016,4 +1028,15 @@ const Phone = 'M5 3h4l2 5-2.5 1.5a11 11 0 0 0 6 6L16 13l5 2v4a2 2 0 0 1-2 2A16 1
       border-top: 2px solid var(--ink);
     }
   }
+
+  .hero__photo { margin: 0; }
+  .hero__photo img { width: 100%; height: clamp(22rem, 36vw, 32rem); object-fit: cover; object-position: 50% 28%; display: block; }
+  .hero__photo figcaption { display: flex; justify-content: space-between; gap: 1rem; padding: 0.7rem 0.9rem; border-top: 1.5px solid var(--ink); font-size: 0.9rem; }
+  .field { padding-bottom: var(--section); }
+  .field__grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1rem; }
+  .field figure { margin: 0; }
+  .field img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; display: block; border: 1.5px solid var(--ink); border-bottom: 5px solid var(--copper); }
+  .field figcaption { margin-top: 0.55rem; font-family: var(--font-display); font-weight: 700; }
+  .services__drawing { margin-top: 2rem; border: 1.5px solid var(--ink); background: var(--paper); max-width: 24rem; }
+  @media (max-width: 760px) { .field__grid { grid-template-columns: 1fr; } .hero__photo img { height: 16rem; } }
 </style>
